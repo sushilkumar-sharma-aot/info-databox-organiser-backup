@@ -1,0 +1,7 @@
+[
+    { "name": "Dashboard", "href": "/dashboard", "icon": "/images/icons/dashboard.svg" },
+  { "name": "Members", "href": "/members", "icon": "/images/icons/member.svg" },
+  { "name": "Billing", "href": "/billing", "icon": "/images/icons/billing.svg" },
+  { "name": "setting", "href": "/setting", "icon": "/images/icons/setting.svg" },
+  { "name": "Back to databox", "href": "/left-arrow", "icon": "/images/icons/left-arrow.svg" }
+]

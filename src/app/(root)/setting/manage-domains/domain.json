@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "enabled": true,
+    "domain": "sushil.com",
+    "status": "verified"
+  },
+  {
+    "id": 2,
+    "enabled": false,
+    "domain": "example.org",
+    "status": "unverified"
+  },
+  {
+    "id": 3,
+    "enabled": true,
+    "domain": "myteam.io",
+    "status": "unverified"
+  },
+  {
+    "id": 4,
+    "enabled": true,
+    "domain": "projecthub.net",
+    "status": "verified"
+  },
+  {
+    "id": 5,
+    "enabled": false,
+    "domain": "devportal.dev",
+    "status": "unverified"
+  },
+  {
+    "id": 6,
+    "enabled": true,
+    "domain": "workplace.app",
+    "status": "unverified"
+  },
+  {
+    "id": 7,
+    "enabled": false,
+    "domain": "cloudbase.ai",
+    "status": "verified"
+  },
+  {
+    "id": 8,
+    "enabled": true,
+    "domain": "testinglab.xyz",
+    "status": "unverified"
+  },
+  {
+    "id": 9,
+    "enabled": true,
+    "domain": "startupworld.in",
+    "status": "unverified"
+  },
+  {
+    "id": 10,
+    "enabled": false,
+    "domain": "nextgenapp.co",
+    "status": "verified"
+  }
+]

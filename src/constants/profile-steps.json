@@ -1,0 +1,8 @@
+[
+  { "id": 1, "key": "category", "label": "Category & specialization" },
+  { "id": 2, "key": "qualification", "label": "Qualification" },
+  { "id": 3, "key": "license", "label": "License & registration details" },
+  { "id": 4, "key": "practice", "label": "Practice location" },
+  { "id": 5, "key": "identity", "label": "Identity proof" },
+  { "id": 6, "key": "bank", "label": "Add bank account" }
+]

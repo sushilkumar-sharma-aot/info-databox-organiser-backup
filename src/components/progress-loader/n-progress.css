@@ -1,0 +1,26 @@
+#nprogress {
+  pointer-events: none;
+  z-index: 99999 !important;
+}
+
+#nprogress .bar {
+  background: #005a9c !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 4px !important;
+  z-index: 99999 !important;
+  border-radius: 5px !important;
+}
+
+#nprogress .peg {
+  display: block;
+  position: absolute;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  box-shadow: 0 0 10px #005a9c, 0 0 5px #005a9c;
+  opacity: 1;
+  transform: rotate(3deg) translate(0px, -4px);
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "data": "2025-09-30",
+    "transactionId": "TXN1001",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "Credit Card",
+    "total": 499,
+    "enabled": true
+  },
+  {
+    "id": 2,
+    "data": "2025-09-29",
+    "transactionId": "TXN1002",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "UPI",
+    "total": 499,
+    "enabled": false
+  },
+  {
+    "id": 3,
+    "data": "2025-09-28",
+    "transactionId": "TXN1003",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "PayPal",
+    "total": 499,
+    "enabled": true
+  },
+  {
+    "id": 4,
+    "data": "2025-09-27",
+    "transactionId": "TXN1004",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "Debit Card",
+    "total": 499,
+    "enabled": false
+  },
+  {
+    "id": 5,
+    "data": "2025-09-26",
+    "transactionId": "TXN1005",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "Net Banking",
+    "total": 499,
+    "enabled": true
+  },
+  {
+    "id": 6,
+    "data": "2025-09-25",
+    "transactionId": "TXN1006",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "UPI",
+    "total": 499,
+    "enabled": false
+  },
+  {
+    "id": 7,
+    "data": "2025-09-24",
+    "transactionId": "TXN1007",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "Credit Card",
+    "total": 499,
+    "enabled": true
+  },
+  {
+    "id": 8,
+    "data": "2025-09-23",
+    "transactionId": "TXN1008",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "Debit Card",
+    "total": 499,
+    "enabled": false
+  },
+  {
+    "id": 9,
+    "data": "2025-09-22",
+    "transactionId": "TXN1009",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "UPI",
+    "total": 499,
+    "enabled": true
+  },
+  {
+    "id": 10,
+    "data": "2025-09-21",
+    "transactionId": "TXN1010",
+    "subscriptionType": "Basic Plan",
+    "paymentMethod": "PayPal",
+    "total": 499,
+    "enabled": false
+  }
+]
