@@ -5,17 +5,28 @@ import { PricingPlan } from "@/types";
 import { Button } from "../button";
 import { CheckIcon } from "../check-icon";
 import { useRouter } from "next/navigation";
+
 interface PricingCardProps {
   plan: PricingPlan;
   onSelect?: (planId: string) => void;
+  isActivePlan?: boolean; // Optional - default false
 }
 
-export const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
+export const PricingCard: React.FC<PricingCardProps> = ({
+  plan,
+  onSelect,
+  isActivePlan = false, // ✅ Default to false if not provided
+}) => {
   const router = useRouter();
+
   const handleSelect = () => {
+    // ✅ Safe check - only prevent navigation if explicitly true
+    if (isActivePlan === true) return;
+
     onSelect?.(plan.id);
     router.push("/registration/step3");
   };
+
   return (
     <div
       className={`relative rounded-xl p-6 sm:p-8 ${
@@ -31,6 +42,7 @@ export const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
           </span>
         </div>
       )}
+
       <div className="text-center">
         <h3
           className={`text-lg font-semibold tracking-wide uppercase ${
@@ -66,17 +78,21 @@ export const PricingCard: React.FC<PricingCardProps> = ({ plan, onSelect }) => {
 
       <div className="mt-8">
         <Button
-          variant={plan.buttonVariant}
+          variant={isActivePlan ? "outline" : plan.buttonVariant}
           size="md"
           fullWidth
           onClick={handleSelect}
+          disabled={isActivePlan} // ✅ Only true when explicitly set
           className={
-            plan.isPopular
+            isActivePlan
+              ? "bg-gray-300 text-gray-600 cursor-not-allowed hover:bg-gray-300 focus:ring-gray-300"
+              : plan.isPopular
               ? "bg-white text-secondary hover:bg-gray-50 focus:ring-white"
               : "bg-secondary"
           }
         >
-          {plan.buttonText}
+          {/* ✅ Only show "Active Plan" when isActivePlan is explicitly true */}
+          {isActivePlan ? "Active Plan" : plan.buttonText}
         </Button>
       </div>
 

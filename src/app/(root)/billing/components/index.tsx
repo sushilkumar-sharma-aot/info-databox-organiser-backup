@@ -10,21 +10,11 @@ const Loader = dynamic(() => import("@/components/loader"));
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { InviteNewMemberModal } from "@/components/modals/invite-new-member-modal";
+import Link from "next/link";
+import TopBar from "@/components/topBar";
 const MemberList = dynamic(() => import("./list"), {
   loading: () => <Loader />,
 });
-
-const handleCancelPlan = () => {
-  alert("Plan cancelled!");
-};
-
-const handleBuyLicenses = () => {
-  alert("Redirecting to buy more licenses...");
-};
-
-const handleViewBenefits = () => {
-  alert("Showing plan benefits...");
-};
 
 export default function BillingPage({
   page,
@@ -38,32 +28,23 @@ export default function BillingPage({
   // Mock data - replace with real data from your API
   const [showInviteModal, setShowInviteModal] = useState<boolean>(false);
 
+  const handleCancelPlan = () => {
+    alert("Plan cancelled!");
+  };
+
+  const handleBuyLicenses = () => {
+    console.log("Redirecting to buy more licenses...");
+  };
+
+  const handleViewBenefits = () => {
+    // alert("Showing plan benefits...");
+    console.log("redirect to step2");
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 p-6 bg-white  ">
       {/* Header */}
-      <div className="mb-8 ">
-        <h1 className="text-3xl  text-gray-900 mb-2">Algoocean Technologies</h1>
-      </div>
-
-      <div className="flex items-center border-t border-gray-300 justify-between h-20">
-        <div className="text-lg">Members</div>
-        <div className="flex">
-          <button
-            onClick={() => setShowInviteModal(true)}
-            className="bg-primary cursor-pointer text-white  rounded px-4 py-2"
-          >
-            Invite new member
-          </button>
-          <button className="border-1 border-gray-300 cursor-pointer rounded px-4 py-2 mx-4">
-            settings
-          </button>
-        </div>
-      </div>
-      <InviteNewMemberModal
-        isOpen={showInviteModal}
-        onClose={() => setShowInviteModal(false)}
-      />
-
+      <TopBar title="Algoocean Technologies" path="Billing" />
       <SubscriptionPlan
         planName="Business Pro"
         price={30}
@@ -77,7 +58,6 @@ export default function BillingPage({
         onBuyLicenses={handleBuyLicenses}
         onViewBenefits={handleViewBenefits}
       />
-
       {result.length > 0 ? (
         <MemberList
           result={result}

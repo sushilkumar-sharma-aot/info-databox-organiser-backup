@@ -6,12 +6,14 @@ interface UploadHTMLFileModalProps {
   isOpen: boolean;
   onClose: () => void;
   domain: string;
+  onNext: () => void;
 }
 
 export const UploadHTMLFileModal: React.FC<UploadHTMLFileModalProps> = ({
   isOpen,
   onClose,
   domain,
+  onNext,
 }) => {
   const [verificationError, setVerificationError] = useState<boolean>(false);
 
@@ -21,7 +23,8 @@ export const UploadHTMLFileModal: React.FC<UploadHTMLFileModalProps> = ({
 
   const handleVerify = (): void => {
     // Simulate verification
-    setVerificationError(true);
+    // setVerificationError(true);
+    onNext();
   };
 
   return (

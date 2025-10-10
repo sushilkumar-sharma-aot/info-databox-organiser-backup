@@ -1,5 +1,6 @@
 "use client";
 import { useState, useCallback } from "react";
+import { UserContext } from "@/types";
 
 export type StepKey = string | null;
 

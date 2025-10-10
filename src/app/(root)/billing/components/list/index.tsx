@@ -29,9 +29,11 @@ import {
   adminRoleFlowConfig,
   suspendFlowConfig,
   manageStorageFlowConfig,
-  UserContext,
   DeleteFlowContext,
 } from "@/libs/modal-flow";
+import { inviteNewMemberFlowConfig } from "@/libs/modal-flow";
+import { UserContext } from "@/types";
+import SubscriptionPlan from "../subscription-plan";
 
 const DataTable = dynamic(() => import("@/components/data-table"));
 const Enabled = dynamic(
@@ -129,6 +131,15 @@ export default function PaymentList({
     },
   });
 
+  const newMemberFlow = useModalFlow({
+    config: inviteNewMemberFlowConfig,
+    context: {},
+    onComplete: (data) => {
+      console.log("Member Added successfully");
+      // Handle storage management completion
+    },
+  });
+
   const handleStartFlow = (
     flowType: string,
     startStep: string,
@@ -151,6 +162,9 @@ export default function PaymentList({
       case "storage":
         storageFlow.startFlow(startStep);
         break;
+      case "newMember":
+        newMemberFlow.startFlow(startStep);
+        break;
     }
   };
 
@@ -158,8 +172,14 @@ export default function PaymentList({
     if (!currentMember) return null;
 
     // Delete Flow Modal
-    if (deleteFlow.currentStep && deleteFlowConfig[deleteFlow.currentStep]) {
-      const CurrentModal = deleteFlowConfig[deleteFlow.currentStep].component;
+    if (
+      deleteFlow.currentStep &&
+      deleteFlowConfig[deleteFlow.currentStep as keyof typeof deleteFlowConfig]
+    ) {
+      const CurrentModal =
+        deleteFlowConfig[
+          deleteFlow.currentStep as keyof typeof deleteFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={deleteFlow.isOpen}
@@ -175,13 +195,21 @@ export default function PaymentList({
     }
 
     // Admin Flow Modal
-    if (adminFlow.currentStep && adminRoleFlowConfig[adminFlow.currentStep]) {
-      const CurrentModal = adminRoleFlowConfig[adminFlow.currentStep].component;
+    if (
+      adminFlow.currentStep &&
+      adminRoleFlowConfig[
+        adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        adminRoleFlowConfig[
+          adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={adminFlow.isOpen}
           onClose={adminFlow.closeFlow}
-          onConfirm={adminFlow.handleNext}
+          onNext={adminFlow.handleNext}
           context={currentMember}
           memberName={currentMember.name}
           memberId={currentMember.id}
@@ -190,8 +218,16 @@ export default function PaymentList({
     }
 
     // Suspend Flow Modal
-    if (suspendFlow.currentStep && suspendFlowConfig[suspendFlow.currentStep]) {
-      const CurrentModal = suspendFlowConfig[suspendFlow.currentStep].component;
+    if (
+      suspendFlow.currentStep &&
+      suspendFlowConfig[
+        suspendFlow.currentStep as keyof typeof suspendFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        suspendFlowConfig[
+          suspendFlow.currentStep as keyof typeof suspendFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={suspendFlow.isOpen}
@@ -207,10 +243,14 @@ export default function PaymentList({
     // Storage Flow Modal
     if (
       storageFlow.currentStep &&
-      manageStorageFlowConfig[storageFlow.currentStep]
+      manageStorageFlowConfig[
+        storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+      ]
     ) {
       const CurrentModal =
-        manageStorageFlowConfig[storageFlow.currentStep].component;
+        manageStorageFlowConfig[
+          storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={storageFlow.isOpen}
@@ -222,9 +262,32 @@ export default function PaymentList({
         />
       );
     }
+    if (
+      newMemberFlow.currentStep &&
+      inviteNewMemberFlowConfig[
+        newMemberFlow.currentStep as keyof typeof inviteNewMemberFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        inviteNewMemberFlowConfig[
+          newMemberFlow.currentStep as keyof typeof inviteNewMemberFlowConfig
+        ].component;
+      console.log(newMemberFlow.handleNext);
+      return (
+        <CurrentModal
+          isOpen={newMemberFlow.isOpen}
+          onClose={newMemberFlow.closeFlow}
+          onNext={newMemberFlow.handleNext}
+          context={currentMember}
+          memberName={currentMember.name}
+          memberId={currentMember.id}
+        />
+      );
+    }
 
     return null;
   };
+  console.log(newMemberFlow);
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: string) => {
     setTabValue(newValue);
@@ -265,7 +328,7 @@ export default function PaymentList({
         className="p-5 grid grid-cols-12 sm:grid-cols-12 md:grid-cols-12 lg:grid-cols-12 gap-4 items-center"
         component="form"
       >
-        <div className="flex gap-3 col-span-6 ">
+        <div className="flex gap-3 col-span-12 ">
           {renderTextField(
             "name",
             "search member name",
@@ -275,18 +338,9 @@ export default function PaymentList({
             Search
           </Button>
         </div>
-        <div className="col-span-6">
-          <div className="w-fit flex border-1 border-gray-500 px-4 py-2 ml-auto rounded ">
-            export to csv
-          </div>
-        </div>
       </Paper>
     );
   };
-
-  function formatTime(dateString: string) {
-    return moment(dateString).format("DD/MM/YYYY hh:mm A");
-  }
 
   const handleOpen = (content: string, title: string) => {
     setSelectedContent(content || "");
@@ -298,38 +352,6 @@ export default function PaymentList({
     setOpen(false);
     setSelectedContent("");
     setModalTitle("");
-  };
-
-  const renderClickableCell = (content: string, title: string) => {
-    const preview =
-      content && content.length > 50
-        ? content.substring(0, 50) + "..."
-        : content;
-
-    return (
-      <TableCell
-        className="text-start cursor-pointer hover:underline"
-        onClick={() => handleOpen(content, title)}
-      >
-        {preview}
-      </TableCell>
-    );
-  };
-
-  const managePermission = () => {
-    return (
-      <div className="flex items-center px-2 py-1 bg-gray-200 w-fit rounded-lg ">
-        <div className="mr-2">
-          <Image
-            src={"/images/icons/manage-permission.svg"}
-            alt="manage-permission"
-            width={18}
-            height={18}
-          />
-        </div>
-        <div>Manage Permission</div>
-      </div>
-    );
   };
 
   function getInitials(fullName: string): string {
@@ -465,12 +487,14 @@ export default function PaymentList({
   };
 
   return (
-    <div className="grid grid-cols-12 gap-4">
-      <div className="col-span-12">{renderFilters()}</div>
-      <div className="col-span-12">{renderDataTable()}</div>
+    <>
+      <div className="grid grid-cols-12 gap-4">
+        <div className="col-span-12">{renderFilters()}</div>
+        <div className="col-span-12">{renderDataTable()}</div>
 
-      {/* Render Current Modal */}
-      {renderCurrentModal()}
-    </div>
+        {/* Render Current Modal */}
+        {renderCurrentModal()}
+      </div>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import { FolderPermissionsSection } from "./folder-permissions-section";
 import { ActionsPanel } from "./actions-panel";
 import Image from "next/image";
 import { useState } from "react";
+import TopBar from "@/components/topBar";
 
 const UserProfileManagement: React.FC = () => {
   // 🔥 Test users - different scenarios ko test karne ke liye
@@ -109,10 +110,6 @@ const UserProfileManagement: React.FC = () => {
 
   // 🎯 Quick testing - change this line to test different users:
   const [selectedUser] = useState<UserContext>(testUsers.editor); // Editor test (default)
-  // const [selectedUser] = useState<UserContext>(testUsers.admin);       // Admin test
-  // const [selectedUser] = useState<UserContext>(testUsers.viewer);      // Viewer test
-  // const [selectedUser] = useState<UserContext>(testUsers.owner);       // Owner test
-  // const [selectedUser] = useState<UserContext>(testUsers.suspended);   // Suspended test
 
   // 📝 User switcher for easy testing (optional - remove in production)
   const [currentUserType, setCurrentUserType] =
@@ -257,34 +254,10 @@ const UserProfileManagement: React.FC = () => {
   return (
     <div className=" bg-gray-50 p-6">
       <div className=" mx-auto">
-        {/* 🧪 Testing Panel (Remove in production) */}
-        <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <h3 className="text-sm font-medium text-blue-800 mb-2">
-            🧪 Test Different Users:
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {Object.keys(testUsers).map((userType) => (
-              <button
-                key={userType}
-                onClick={() =>
-                  setCurrentUserType(userType as keyof typeof testUsers)
-                }
-                className={`px-3 py-1 text-xs rounded-full border ${
-                  currentUserType === userType
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white text-blue-600 border-blue-300 hover:bg-blue-50"
-                }`}
-              >
-                {userType.charAt(0).toUpperCase() + userType.slice(1)}
-              </button>
-            ))}
-          </div>
-          <p className="text-xs text-blue-600 mt-2">
-            Current: <strong>{testUsers[currentUserType].name}</strong> -
-            Actions: {actions.length} available
-          </p>
-        </div>
-
+        <TopBar
+          title="Algoocean Technologies"
+          path="Members &nbsp; > &nbsp; User details"
+        />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Content - Personal Info and Folder Permissions */}
           <div className="lg:col-span-2">

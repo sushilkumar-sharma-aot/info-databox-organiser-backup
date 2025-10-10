@@ -2,11 +2,11 @@
 import { useState } from "react";
 import { BaseModal } from "../base-modal";
 import { InviteNewMemberModalProps, FormData, FormErrors } from "@/types";
-import { ManageTeamFolderModal } from "../manage-team-folder-modal";
 
 export const InviteNewMemberModal: React.FC<InviteNewMemberModalProps> = ({
   isOpen,
   onClose,
+  onNext,
 }) => {
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
@@ -15,8 +15,6 @@ export const InviteNewMemberModal: React.FC<InviteNewMemberModalProps> = ({
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [showManageTeamFolderModal, setShowManageTeamFolderModal] =
-    useState<boolean>(false);
 
   const handleChange = (field: keyof FormData, value: string): void => {
     setFormData((prev) => ({
@@ -42,16 +40,9 @@ export const InviteNewMemberModal: React.FC<InviteNewMemberModalProps> = ({
       setErrors(newErrors);
       return;
     }
-
     console.log("Inviting member:", formData);
-
-    // First close current modal, then open next modal
-    onClose();
-
-    // Use requestAnimationFrame instead of setTimeout for better control
-    requestAnimationFrame(() => {
-      setShowManageTeamFolderModal(true);
-    });
+    console.log(onNext);
+    onNext({});
   };
 
   const handleCancel = (): void => {
@@ -63,18 +54,6 @@ export const InviteNewMemberModal: React.FC<InviteNewMemberModalProps> = ({
     });
     setErrors({});
     onClose();
-  };
-
-  const handleManageTeamFolderClose = (): void => {
-    setShowManageTeamFolderModal(false);
-    // Reset form data when the flow is complete
-    setFormData({
-      firstName: "",
-      lastName: "",
-      email: "",
-      message: "",
-    });
-    setErrors({});
   };
 
   return (
@@ -184,11 +163,6 @@ export const InviteNewMemberModal: React.FC<InviteNewMemberModalProps> = ({
           </button>
         </div>
       </BaseModal>
-
-      <ManageTeamFolderModal
-        isOpen={showManageTeamFolderModal}
-        onClose={handleManageTeamFolderClose}
-      />
     </>
   );
 };

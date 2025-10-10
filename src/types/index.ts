@@ -143,6 +143,7 @@ export interface PricingComponentProps {
   title?: string;
   subtitle?: string;
   plans: PricingPlan[];
+  activePlan?: string;
   onPlanSelect?: (planId: string) => void;
 }
 
@@ -248,7 +249,7 @@ export interface LicenseUsage {
 export interface StorageUsage {
   used: number;
   total: number;
-  unit: 'GB' | 'TB';
+  unit: 'GB' | 'TB' | string;
 }
 
 //modals
@@ -261,66 +262,109 @@ export interface BaseModalProps {
   className?: string;
 }
 
-export interface EmptySpaceModalProps extends UserInfo {
+export interface EmptySpaceModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface ManageSpaceLimitModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNext: (context: any) => void; // ✅ Yeh correct hai?
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
   defaultLimit?: string;
   context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface StorageUpdateFailedModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNext: any
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
   storageUsed?: string;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface TransferEmptySpaceModalProps {
   isOpen: boolean;
   onClose: () => void;
   userName?: string;
-  onNext:any
-}
-
-export interface DeleteMemberModalProps extends UserInfo {
-  isOpen: boolean;
-  onClose: () => void;
-  onNext?: () => void;
+  onNext?: (data?: any) => void;
   onBack?: () => void;
   onConfirm?: (data?: any) => void;
-  context: any
-  memberName: string;
+  context: any;
+  memberName?: string;
+  memberId?: string;
+}
+
+export interface DeleteMemberModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface DeleteMemberTransferModalProps {
   isOpen: boolean;
   onClose: () => void;
   transferEmail?: string;
-  onConfirm: () => void;
-  onNext?: () => void;
+  onConfirm?: (data?: any) => void;
+  onNext?: (data?: any) => void;
   onBack?: () => void;
 }
 
-export interface SuspendMemberModalProps extends UserInfo {
+export interface SuspendMemberModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onConfirm?: (data?: any) => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
+  userEmail?: string;
+  userName?: string;
+  role?: "admin" | "editor" | "viewer" | "owner";
+  storage?: string;
 }
 
 
 export interface SelectAdminRoleModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface ResetPasswordModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface EditEmailModalProps {
@@ -331,11 +375,23 @@ export interface EditEmailModalProps {
 export interface ManageTeamFolderModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface InviteNewMemberModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onNext?: (data?: any) => void;
+  onBack?: () => void;
+  onConfirm?: (data?: any) => void;
+  context: any;
+  memberName?: string;
+  memberId?: string;
 }
 
 export interface FormData {

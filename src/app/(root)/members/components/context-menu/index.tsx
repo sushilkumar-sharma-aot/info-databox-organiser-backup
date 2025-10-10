@@ -1,7 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from "react";
-import { UserContext } from "@/libs/modal-flow";
-
+import { UserContext } from "@/types";
 interface ContextMenuProps {
   isOpen: boolean;
   onClose: () => void;

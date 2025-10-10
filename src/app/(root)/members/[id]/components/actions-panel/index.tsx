@@ -129,8 +129,14 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     if (!userContext) return null;
 
     // Delete Flow Modal
-    if (deleteFlow.currentStep && deleteFlowConfig[deleteFlow.currentStep]) {
-      const CurrentModal = deleteFlowConfig[deleteFlow.currentStep].component;
+    if (
+      deleteFlow.currentStep &&
+      deleteFlowConfig[deleteFlow.currentStep as keyof typeof deleteFlowConfig]
+    ) {
+      const CurrentModal =
+        deleteFlowConfig[
+          deleteFlow.currentStep as keyof typeof deleteFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={deleteFlow.isOpen}
@@ -146,8 +152,16 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     }
 
     // Admin Flow Modal
-    if (adminFlow.currentStep && adminRoleFlowConfig[adminFlow.currentStep]) {
-      const CurrentModal = adminRoleFlowConfig[adminFlow.currentStep].component;
+    if (
+      adminFlow.currentStep &&
+      adminRoleFlowConfig[
+        adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        adminRoleFlowConfig[
+          adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={adminFlow.isOpen}
@@ -161,8 +175,16 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     }
 
     // Suspend Flow Modal
-    if (suspendFlow.currentStep && suspendFlowConfig[suspendFlow.currentStep]) {
-      const CurrentModal = suspendFlowConfig[suspendFlow.currentStep].component;
+    if (
+      suspendFlow.currentStep &&
+      suspendFlowConfig[
+        suspendFlow.currentStep as keyof typeof suspendFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        suspendFlowConfig[
+          suspendFlow.currentStep as keyof typeof suspendFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={suspendFlow.isOpen}
@@ -182,10 +204,14 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     // Storage Flow Modal
     if (
       storageFlow.currentStep &&
-      manageStorageFlowConfig[storageFlow.currentStep]
+      manageStorageFlowConfig[
+        storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+      ]
     ) {
       const CurrentModal =
-        manageStorageFlowConfig[storageFlow.currentStep].component;
+        manageStorageFlowConfig[
+          storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={storageFlow.isOpen}
@@ -199,10 +225,14 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     }
     if (
       resetPasswordFlow.currentStep &&
-      resetPasswordFlowConfig[resetPasswordFlow.currentStep]
+      resetPasswordFlowConfig[
+        resetPasswordFlow.currentStep as keyof typeof resetPasswordFlowConfig
+      ]
     ) {
       const CurrentModal =
-        resetPasswordFlowConfig[resetPasswordFlow.currentStep].component;
+        resetPasswordFlowConfig[
+          resetPasswordFlow.currentStep as keyof typeof resetPasswordFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={resetPasswordFlow.isOpen}
@@ -216,10 +246,14 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     }
     if (
       managePermissionFlow.currentStep &&
-      managePermissionFlowConfig[managePermissionFlow.currentStep]
+      managePermissionFlowConfig[
+        managePermissionFlow.currentStep as keyof typeof managePermissionFlowConfig
+      ]
     ) {
       const CurrentModal =
-        managePermissionFlowConfig[managePermissionFlow.currentStep].component;
+        managePermissionFlowConfig[
+          managePermissionFlow.currentStep as keyof typeof managePermissionFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={managePermissionFlow.isOpen}

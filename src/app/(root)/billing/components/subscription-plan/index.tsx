@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 // Define the interface for component props
@@ -94,7 +95,7 @@ const SubscriptionPlan: React.FC<SubscriptionPlanProps> = ({
 
           {/* Action buttons - Responsive layout */}
           <div className="col-span-12 lg:col-span-6 xl:col-span-6 text-right">
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 sm:gap-4 pt-4 lg:pt-0 justify-end items-center">
+            <div className="flex flex-row  gap-4 sm:gap-4 pt-4 lg:pt-0 justify-end items-center">
               {onCancelPlan && (
                 <button
                   onClick={onCancelPlan}
@@ -105,21 +106,25 @@ const SubscriptionPlan: React.FC<SubscriptionPlanProps> = ({
               )}
 
               {onBuyLicenses && (
-                <button
-                  onClick={onBuyLicenses}
-                  className="bg-white cursor-pointer hover:bg-gray-200 border border-gray-300  text-gray-700 px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap"
-                >
-                  Buy licenses
-                </button>
+                <Link href={"/registration/step3"}>
+                  <button
+                    onClick={onBuyLicenses}
+                    className="bg-white cursor-pointer hover:bg-gray-200 border border-gray-300  text-gray-700 px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap"
+                  >
+                    Buy licenses
+                  </button>
+                </Link>
               )}
 
               {onViewBenefits && (
-                <button
-                  onClick={onViewBenefits}
-                  className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap"
-                >
-                  View Benefits
-                </button>
+                <Link href={`/registration/step2?active-plan=${"pro"}`}>
+                  <button
+                    onClick={onViewBenefits}
+                    className="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-3 sm:px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap"
+                  >
+                    View Benefits
+                  </button>
+                </Link>
               )}
             </div>
           </div>

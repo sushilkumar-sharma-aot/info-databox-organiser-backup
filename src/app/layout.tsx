@@ -3,7 +3,6 @@ import "./globals.css";
 import { Outfit } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 
-
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
@@ -27,9 +26,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-
   return (
     <html lang="en">
+      <head>
+        <meta name="robots" content="noindex, nofollow" />
+      </head>
       <body
         className={`${outfit.variable} ${geistMono.variable} font-sans antialiased`}
       >

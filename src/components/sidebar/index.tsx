@@ -143,7 +143,7 @@ export default function Sidebar() {
       {/* Hamburger for mobile */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden p-2 m-2 fixed top-0 left-0 z-50 bg-white rounded shadow-md"
+        className="lg:hidden p-2 m-2 fixed top-2 left-2 z-50 bg-white rounded shadow-md"
       >
         <div className="w-6 h-[2px] bg-black mb-1"></div>
         <div className="w-6 h-[2px] bg-black mb-1"></div>

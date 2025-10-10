@@ -29,12 +29,12 @@ import {
   adminRoleFlowConfig,
   suspendFlowConfig,
   manageStorageFlowConfig,
-  UserContext,
   DeleteFlowContext,
   managePermissionFlowConfig,
 } from "@/libs/modal-flow";
 import { Snackbar } from "@/components/snackbar";
 import { useSnackbar } from "@/hooks/useSnackbar";
+import { UserContext } from "@/types";
 
 const DataTable = dynamic(() => import("@/components/data-table"));
 const Enabled = dynamic(
@@ -177,8 +177,14 @@ export default function MemberList({
     if (!currentMember) return null;
 
     // Delete Flow Modal
-    if (deleteFlow.currentStep && deleteFlowConfig[deleteFlow.currentStep]) {
-      const CurrentModal = deleteFlowConfig[deleteFlow.currentStep].component;
+    if (
+      deleteFlow.currentStep &&
+      deleteFlowConfig[deleteFlow.currentStep as keyof typeof deleteFlowConfig]
+    ) {
+      const CurrentModal =
+        deleteFlowConfig[
+          deleteFlow.currentStep as keyof typeof deleteFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={deleteFlow.isOpen}
@@ -194,8 +200,16 @@ export default function MemberList({
     }
 
     // Admin Flow Modal
-    if (adminFlow.currentStep && adminRoleFlowConfig[adminFlow.currentStep]) {
-      const CurrentModal = adminRoleFlowConfig[adminFlow.currentStep].component;
+    if (
+      adminFlow.currentStep &&
+      adminRoleFlowConfig[
+        adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        adminRoleFlowConfig[
+          adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={adminFlow.isOpen}
@@ -209,8 +223,16 @@ export default function MemberList({
     }
 
     // Suspend Flow Modal
-    if (suspendFlow.currentStep && suspendFlowConfig[suspendFlow.currentStep]) {
-      const CurrentModal = suspendFlowConfig[suspendFlow.currentStep].component;
+    if (
+      suspendFlow.currentStep &&
+      suspendFlowConfig[
+        suspendFlow.currentStep as keyof typeof suspendFlowConfig
+      ]
+    ) {
+      const CurrentModal =
+        suspendFlowConfig[
+          suspendFlow.currentStep as keyof typeof suspendFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={suspendFlow.isOpen}
@@ -226,10 +248,14 @@ export default function MemberList({
     // Storage Flow Modal
     if (
       storageFlow.currentStep &&
-      manageStorageFlowConfig[storageFlow.currentStep]
+      manageStorageFlowConfig[
+        storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+      ]
     ) {
       const CurrentModal =
-        manageStorageFlowConfig[storageFlow.currentStep].component;
+        manageStorageFlowConfig[
+          storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={storageFlow.isOpen}
@@ -245,10 +271,14 @@ export default function MemberList({
 
     if (
       managePermissionFlow.currentStep &&
-      managePermissionFlowConfig[managePermissionFlow.currentStep]
+      managePermissionFlowConfig[
+        managePermissionFlow.currentStep as keyof typeof managePermissionFlowConfig
+      ]
     ) {
       const CurrentModal =
-        managePermissionFlowConfig[managePermissionFlow.currentStep].component;
+        managePermissionFlowConfig[
+          managePermissionFlow.currentStep as keyof typeof managePermissionFlowConfig
+        ].component;
       return (
         <CurrentModal
           isOpen={managePermissionFlow.isOpen}
@@ -256,8 +286,6 @@ export default function MemberList({
           onNext={managePermissionFlow.handleNext}
           onConfirm={managePermissionFlow.handleNext}
           context={userContext}
-          memberName={userContext?.name}
-          memberId={1}
         />
       );
     }
@@ -313,11 +341,6 @@ export default function MemberList({
           <Button variant="contained" type="submit">
             Search
           </Button>
-        </div>
-        <div className="col-span-6">
-          <div className="w-fit flex cursor-pointer border-1 border-gray-500 px-4 py-2 ml-auto rounded ">
-            export to csv
-          </div>
         </div>
       </Paper>
     );

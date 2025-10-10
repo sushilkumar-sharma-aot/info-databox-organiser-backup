@@ -1,8 +1,5 @@
-import RegistrationPage from "./components"
-function page() {
-  return (
-    <RegistrationPage />
-  )
-}
+import RegistrationPage from "./components";
 
-export default page
+export default function Page() {
+  return <RegistrationPage />;
+}

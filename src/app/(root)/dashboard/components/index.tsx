@@ -7,6 +7,7 @@ import { StatsCard } from "./stats-card";
 import { LicenseUsageCard } from "./license-usage-card";
 import { StorageUsageCard } from "./storage-usage-card";
 const Loader = dynamic(() => import("@/components/loader"));
+import IconContainer from "@/components/icon-container";
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -14,21 +15,8 @@ const MemberList = dynamic(() => import("./list"), {
   loading: () => <Loader />,
 });
 
-// Icons as React components (since you'll get them from Figma)
 const UserIcon = () => (
-  <svg
-    className="w-6 h-6"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-    />
-  </svg>
+  <IconContainer src="/images/icons/active-member.svg" alt="User icon" />
 );
 
 let resultData;
@@ -37,51 +25,15 @@ if (result.length > 4) {
 }
 
 const UserPlusIcon = () => (
-  <svg
-    className="w-6 h-6"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
-    />
-  </svg>
+  <IconContainer src="/images/icons/invited-member.svg" alt="User icon" />
 );
 
 const UserXIcon = () => (
-  <svg
-    className="w-6 h-6"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"
-    />
-  </svg>
+  <IconContainer src="/images/icons/suspended-member.svg" alt="User icon" />
 );
 
 const ShieldIcon = () => (
-  <svg
-    className="w-6 h-6"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-    />
-  </svg>
+  <IconContainer src="/images/icons/admin.svg" alt="User icon" />
 );
 
 export default function SharedPage({
@@ -94,14 +46,14 @@ export default function SharedPage({
   searchParams: Record<string, string | string[]>;
 }) {
   // Mock data - replace with real data from your API
-  const [stats] = useState<DashboardStats>({
+  const [stats] = useState({
     activeMembers: 1000,
     invitedMembers: 122,
     suspendedMembers: 20,
     admins: 10,
   });
 
-  const [licenseData] = useState<LicenseUsage>({
+  const [licenseData] = useState({
     active: 15,
     invited: 7,
     suspended: 8,
@@ -109,13 +61,13 @@ export default function SharedPage({
     vacant: 20,
   });
 
-  const [storageData] = useState<StorageUsage>({
+  const [storageData] = useState({
     used: 150,
     total: 1000,
     unit: "GB",
   });
 
-  const [members, setMembers] = useState<Member[]>([
+  const [members, setMembers] = useState([
     {
       id: "03",
       name: "Jay Jadhav",
@@ -167,9 +119,7 @@ export default function SharedPage({
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Algoocean Technologies
-        </h1>
+        <h1 className="text-3xl  text-gray-900 mb-2">Algoocean Technologies</h1>
       </div>
 
       {/* Stats Cards */}

@@ -32,7 +32,7 @@ export const LicenseUsageCard: React.FC<LicenseUsageCardProps> = ({
           </p>
 
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center flex-col md:flex-row space-x-4">
               <LegendItem
                 color="bg-indigo-600"
                 label="Active"
@@ -50,10 +50,10 @@ export const LicenseUsageCard: React.FC<LicenseUsageCardProps> = ({
               />
             </div>
           </div>
-          <Link href={"/members"}>
+          <Link href={"/registration/step2"}>
             <button
               onClick={onBuyLicenses}
-              className="w-[50%] cursor-pointer mt-6 bg-gray-100 border-1 border-gray-200 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200"
+              className="w-fit cursor-pointer mt-6 bg-gray-100 border-1 border-gray-200 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200"
             >
               Buy licenses
             </button>

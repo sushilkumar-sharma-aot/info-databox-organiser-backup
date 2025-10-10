@@ -25,6 +25,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import dayjs, { Dayjs } from "dayjs";
 import Image from "next/image";
 import { useModalFlow } from "@/hooks/useModalFlow";
+import { Snackbar } from "@/components/snackbar";
+import { useSnackbar } from "@/hooks/useSnackbar";
 import {
   deleteFlowConfig,
   adminRoleFlowConfig,
@@ -115,6 +117,7 @@ export default function DomainList({
   const [tabValue, setTabValue] = useState("");
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const { snackbar, showSnackbar, hideSnackbar } = useSnackbar();
 
   // Modal Flow Hooks for User Management
   const deleteFlow = useModalFlow({
@@ -160,6 +163,7 @@ export default function DomainList({
     onComplete: (data) => {
       console.log("Domain verification flow completed:", data);
       setActiveModal(null);
+      showSnackbar("Domain verified successfully!", "success");
       // Handle domain verification completion - API call, refresh data, etc.
     },
   });
@@ -332,7 +336,7 @@ export default function DomainList({
         className="p-5 grid grid-cols-12 sm:grid-cols-12 md:grid-cols-12 lg:grid-cols-12 gap-4 items-center"
         component="form"
       >
-        <div className="flex gap-3 col-span-6 ">
+        <div className="flex gap-3 col-span-12 ">
           {renderTextField(
             "domain",
             "search domain name",
@@ -342,11 +346,6 @@ export default function DomainList({
             Search
           </Button>
         </div>
-        <div className="col-span-6">
-          <div className="w-fit flex border-1 border-gray-500 px-4 py-2 ml-auto rounded ">
-            export to csv
-          </div>
-        </div>
       </Paper>
     );
   };
@@ -354,12 +353,6 @@ export default function DomainList({
   function formatTime(dateString: string) {
     return moment(dateString).format("DD/MM/YYYY hh:mm A");
   }
-
-  const handleOpen = (content: string, title: string) => {
-    setSelectedContent(content || "");
-    setModalTitle(title);
-    setOpen(true);
-  };
 
   const handleClose = () => {
     setOpen(false);
@@ -495,6 +488,14 @@ export default function DomainList({
     <div className="grid grid-cols-12 gap-4">
       <div className="col-span-12">{renderFilters()}</div>
       <div className="col-span-12">{renderDataTable()}</div>
+
+      <Snackbar
+        message={snackbar.message}
+        type={snackbar.type}
+        isOpen={snackbar.isOpen}
+        onClose={hideSnackbar}
+        duration={3000}
+      />
 
       {/* Render Current Modal */}
       {renderCurrentModal()}

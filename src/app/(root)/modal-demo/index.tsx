@@ -49,6 +49,7 @@ interface DeleteMemberTransferModalProps {
   isOpen: boolean;
   onClose: () => void;
   transferEmail?: string;
+  onConfirm?: () => void;
 }
 
 interface SuspendMemberModalProps extends UserInfo {

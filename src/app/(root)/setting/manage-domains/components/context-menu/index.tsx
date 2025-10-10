@@ -60,7 +60,7 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
   const menuItems = [
     {
       label: "Delete member",
-      action: () => onStartFlow("delete", "transfer-data", memberData),
+      action: () => alert("domain deleted"),
       icon: "🗑️",
       destructive: true,
     },

@@ -4,12 +4,14 @@ interface AddMetaTagModalProps {
   isOpen: boolean;
   onClose: () => void;
   domain: string;
+  onNext: any;
 }
 
 export const AddMetaTagModal: React.FC<AddMetaTagModalProps> = ({
   isOpen,
   onClose,
   domain,
+  onNext,
 }) => {
   const metaTag =
     '<meta name="infodatabox-domain-verification content=h2ybdssqdbtz />';
@@ -20,6 +22,7 @@ export const AddMetaTagModal: React.FC<AddMetaTagModalProps> = ({
 
   const handleVerify = (): void => {
     console.log("Verifying domain with meta tag");
+    onNext();
   };
 
   return (
