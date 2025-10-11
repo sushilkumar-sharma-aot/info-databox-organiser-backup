@@ -1,4 +1,5 @@
 // IconContainer.tsx
+import Image from "next/image";
 import React from "react";
 
 interface IconContainerProps {
@@ -54,7 +55,13 @@ const IconContainer: React.FC<IconContainerProps> = ({
         ${className}
       `}
     >
-      <img src={src} alt={alt} className="w-full h-full object-cover" />
+      <Image
+        src={src}
+        alt={alt}
+        width={10}
+        height={10}
+        className="w-full h-full object-cover"
+      />
     </div>
   );
 };

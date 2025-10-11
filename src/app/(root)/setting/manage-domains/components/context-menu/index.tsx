@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef, useEffect } from "react";
-import { UserContext } from "@/libs/modal-flow";
+import { UserContext } from "@/types";
 
 interface ContextMenuProps {
   isOpen: boolean;
@@ -17,18 +17,14 @@ interface ContextMenuProps {
   viewMode?: "grid" | "list";
   className?: string;
   rowData: any;
+  isDomain?: boolean;
 }
 
 const ContextMenu: React.FC<ContextMenuProps> = ({
   isOpen,
   onClose,
   onToggle,
-  memberName,
-  memberId,
-  onStartFlow,
-  memberData,
-  viewMode = "grid",
-  rowData,
+
   className = "",
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -92,26 +88,24 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
           className="absolute right-0 top-full mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-[1000]"
           style={{ minWidth: "192px" }}
         >
-          {menuItems
-            .filter((item) => !item.condition || item.condition)
-            .map((item, index) => (
-              <button
-                key={index}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  item.action();
-                  onClose();
-                }}
-                className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors duration-150 flex items-center space-x-2 ${
-                  item.destructive
-                    ? "text-red-600 hover:bg-red-50"
-                    : "text-gray-700"
-                }`}
-              >
-                <span>{item.icon}</span>
-                <span>{item.label}</span>
-              </button>
-            ))}
+          {menuItems.map((item, index) => (
+            <button
+              key={index}
+              onClick={(e) => {
+                e.stopPropagation();
+                item.action();
+                onClose();
+              }}
+              className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-100 transition-colors duration-150 flex items-center space-x-2 ${
+                item.destructive
+                  ? "text-red-600 hover:bg-red-50"
+                  : "text-gray-700"
+              }`}
+            >
+              <span>{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
         </div>
       )}
     </div>

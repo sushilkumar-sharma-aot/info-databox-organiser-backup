@@ -1,6 +1,5 @@
 "use client";
 import { useState, useCallback } from "react";
-import { UserContext } from "@/types";
 
 export type StepKey = string | null;
 
@@ -14,6 +13,8 @@ interface FlowStep<T> {
     context: T;
     memberName?: string;
     memberId?: string;
+    domain?: string;
+    domainId?: string;
   }>;
   next?: (context: T, data?: any) => StepKey;
   back?: (context: T) => StepKey;

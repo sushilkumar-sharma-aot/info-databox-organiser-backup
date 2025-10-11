@@ -1,4 +1,3 @@
-import Sidebar from "@/components/sidebar";
 import "./globals.css";
 import { Outfit } from "next/font/google";
 import { Geist_Mono } from "next/font/google";

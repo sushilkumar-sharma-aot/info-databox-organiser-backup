@@ -14,15 +14,10 @@ import {
   Typography,
   Tabs,
   Tab,
-  Select,
-  MenuItem,
 } from "@mui/material";
-import moment from "moment";
 import ContextMenu from "../context-menu";
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import dayjs, { Dayjs } from "dayjs";
-import Image from "next/image";
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useModalFlow } from "@/hooks/useModalFlow";
 import {
   deleteFlowConfig,
@@ -33,12 +28,8 @@ import {
 } from "@/libs/modal-flow";
 import { inviteNewMemberFlowConfig } from "@/libs/modal-flow";
 import { UserContext } from "@/types";
-import SubscriptionPlan from "../subscription-plan";
 
 const DataTable = dynamic(() => import("@/components/data-table"));
-const Enabled = dynamic(
-  () => import("@/components/enable-disable-confirmation")
-);
 
 interface Props {
   resultCount: any;
@@ -49,7 +40,7 @@ interface Props {
   adminResult?: any;
 }
 
-type HeadCell<T = unknown> = {
+type HeadCell = {
   id: string;
   label: string;
 };
@@ -78,19 +69,12 @@ const renderTextField = (
   />
 );
 
-export default function PaymentList({
-  resultCount,
-  result,
-  page = 1,
-  limit = 10,
-  searchParams,
-  adminResult,
-}: Props) {
+export default function PaymentList({ result, page = 1, limit = 10 }: Props) {
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [selectedContent, setSelectedContent] = useState("");
   const [modalTitle, setModalTitle] = useState("");
   const [currentMember, setCurrentMember] = useState<UserContext | null>(null);
-  const router = useRouter();
   const [tabValue, setTabValue] = useState("");
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
 
@@ -135,7 +119,7 @@ export default function PaymentList({
     config: inviteNewMemberFlowConfig,
     context: {},
     onComplete: (data) => {
-      console.log("Member Added successfully");
+      console.log("Member Added successfully" + data);
       // Handle storage management completion
     },
   });
@@ -302,27 +286,6 @@ export default function PaymentList({
   };
 
   const renderFilters = () => {
-    const searchParams = useSearchParams();
-    const initialDateField = searchParams.get("dateField") || "";
-    const [dateField, setDateField] = useState(initialDateField);
-
-    const [dateFrom, setDateFrom] = useState<Dayjs | null>(
-      searchParams.get("dateFrom") ? dayjs(searchParams.get("dateFrom")) : null
-    );
-    const [dateTo, setDateTo] = useState<Dayjs | null>(
-      searchParams.get("dateTo") ? dayjs(searchParams.get("dateTo")) : null
-    );
-
-    const updateParams = (key: string, value: string | null) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-      router.push(`?${params.toString()}`);
-    };
-
     return (
       <Paper
         className="p-5 grid grid-cols-12 sm:grid-cols-12 md:grid-cols-12 lg:grid-cols-12 gap-4 items-center"
@@ -342,32 +305,26 @@ export default function PaymentList({
     );
   };
 
-  const handleOpen = (content: string, title: string) => {
-    setSelectedContent(content || "");
-    setModalTitle(title);
-    setOpen(true);
-  };
-
   const handleClose = () => {
     setOpen(false);
     setSelectedContent("");
     setModalTitle("");
   };
 
-  function getInitials(fullName: string): string {
-    if (!fullName) return "?";
+  // function getInitials(fullName: string): string {
+  //   if (!fullName) return "?";
 
-    const parts = fullName.trim().split(/\s+/);
+  //   const parts = fullName.trim().split(/\s+/);
 
-    if (parts.length === 1) {
-      return parts[0][0].toUpperCase();
-    }
+  //   if (parts.length === 1) {
+  //     return parts[0][0].toUpperCase();
+  //   }
 
-    const first = parts[0][0].toUpperCase();
-    const last = parts[parts.length - 1][0].toUpperCase();
+  //   const first = parts[0][0].toUpperCase();
+  //   const last = parts[parts.length - 1][0].toUpperCase();
 
-    return first + last;
-  }
+  //   return first + last;
+  // }
 
   const renderDataTable = () => {
     const totalCount = 100;
@@ -402,12 +359,12 @@ export default function PaymentList({
         >
           <TableBody>
             {result.map((row: any) => {
-              const createdBy = adminResult?.find(
-                (prev: any) => prev?.id === row?.createdBy
-              );
-              const publishedBy = adminResult?.find(
-                (prev: any) => prev?.id === row?.publishedById
-              );
+              // const createdBy = adminResult?.find(
+              //   (prev: any) => prev?.id === row?.createdBy
+              // );
+              // const publishedBy = adminResult?.find(
+              //   (prev: any) => prev?.id === row?.publishedById
+              // );
 
               // Convert row to UserContext format
               const memberData: UserContext = {

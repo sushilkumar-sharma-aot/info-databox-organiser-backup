@@ -2,12 +2,13 @@ import React from "react";
 import BillingPage from "./components";
 
 interface PageProps {
-  searchParams: Record<string, string | string[]>;
+  searchParams: Promise<Record<string, string | string[]>>;
 }
-function page({ searchParams }: PageProps) {
-  const page = Number(searchParams.page || 1);
-  const limit = Number(searchParams.limit || 10);
-  return <BillingPage page={page} searchParams={searchParams} limit={limit} />;
+async function page({ searchParams }: PageProps) {
+  const resolvedSearchParams = await searchParams;
+  const page = Number(resolvedSearchParams.page || 1);
+  const limit = Number(resolvedSearchParams.limit || 10);
+  return <BillingPage page={page} searchParams={resolvedSearchParams} limit={limit} />;
 }
 
 export default page;

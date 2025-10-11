@@ -3,8 +3,8 @@ import { BaseModal } from "../base-modal";
 interface AddMetaTagModalProps {
   isOpen: boolean;
   onClose: () => void;
-  domain: string;
-  onNext: any;
+  domain?: string;
+  onNext?: () => void;
 }
 
 export const AddMetaTagModal: React.FC<AddMetaTagModalProps> = ({
@@ -22,6 +22,7 @@ export const AddMetaTagModal: React.FC<AddMetaTagModalProps> = ({
 
   const handleVerify = (): void => {
     console.log("Verifying domain with meta tag");
+    if (!onNext) return;
     onNext();
   };
 

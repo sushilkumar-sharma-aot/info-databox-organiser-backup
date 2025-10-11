@@ -15,7 +15,7 @@ export const DeleteMemberTransferModal: React.FC<
       return;
     }
     console.log("Transfer option:", transferOption, "Email:", email);
-    onConfirm();
+    onConfirm?.();
   };
 
   return (

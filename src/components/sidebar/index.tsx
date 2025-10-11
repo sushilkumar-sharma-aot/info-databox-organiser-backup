@@ -5,14 +5,9 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 
-import addCircle from "../../../public/images/icons/add-circle.svg";
-import folderAccept from "../../../public/images/icons/folder-accept.svg";
 import logo from "../../../public/images/logos/InfoDataBox-logo.svg";
-import MoreHorizontal from "../../../public/images/icons/more-horizontal.svg";
 import menuItems from "./data.json";
 import { MenuItem } from "@/types/index";
-
-import StorageBar from "../storage";
 
 /* ------------------ SUBFUNCTIONS ------------------ */
 function SidebarMenu({
@@ -111,27 +106,27 @@ function Logo() {
   );
 }
 
-function QuickAccess() {
-  return (
-    <div className="p-4 pb-2">
-      <h5 className="text-base mb-2">Quick access</h5>
-      <div className="flex items-center justify-between">
-        <div className="flex items/-center space-x-2">
-          <Image src={folderAccept} alt="folder" width={18} height={18} />
-          <span className="text-xs text-gray-700">Monthly report Q...</span>
-        </div>
-        <button className="p-1 hover:bg-gray-100 rounded transition-colors">
-          <Image
-            src={MoreHorizontal}
-            alt="more options"
-            width={18}
-            height={18}
-          />
-        </button>
-      </div>
-    </div>
-  );
-}
+// function QuickAccess() {
+//   return (
+//     <div className="p-4 pb-2">
+//       <h5 className="text-base mb-2">Quick access</h5>
+//       <div className="flex items-center justify-between">
+//         <div className="flex items/-center space-x-2">
+//           <Image src={folderAccept} alt="folder" width={18} height={18} />
+//           <span className="text-xs text-gray-700">Monthly report Q...</span>
+//         </div>
+//         <button className="p-1 hover:bg-gray-100 rounded transition-colors">
+//           <Image
+//             src={MoreHorizontal}
+//             alt="more options"
+//             width={18}
+//             height={18}
+//           />
+//         </button>
+//       </div>
+//     </div>
+//   );
+// }
 
 /* ------------------ MAIN COMPONENT ------------------ */
 export default function Sidebar() {

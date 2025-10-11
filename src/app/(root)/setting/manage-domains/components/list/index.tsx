@@ -14,16 +14,11 @@ import {
   Typography,
   Tabs,
   Tab,
-  Select,
-  MenuItem,
 } from "@mui/material";
-import moment from "moment";
 // import ContextMenu from "../context-menu";
 import ContextMenu from "../context-menu";
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import dayjs, { Dayjs } from "dayjs";
-import Image from "next/image";
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useModalFlow } from "@/hooks/useModalFlow";
 import { Snackbar } from "@/components/snackbar";
 import { useSnackbar } from "@/hooks/useSnackbar";
@@ -33,16 +28,13 @@ import {
   suspendFlowConfig,
   manageStorageFlowConfig,
   verifyDomainFlowConfig,
-  UserContext,
   DeleteFlowContext,
   DomainContext,
   VerifyDomainFlowContext,
 } from "@/libs/modal-flow";
+import { UserContext } from "@/types";
 
 const DataTable = dynamic(() => import("@/components/data-table"));
-const Enabled = dynamic(
-  () => import("@/components/enable-disable-confirmation")
-);
 
 interface Props {
   resultCount: any;
@@ -53,7 +45,7 @@ interface Props {
   adminResult?: any;
 }
 
-type HeadCell<T = unknown> = {
+type HeadCell = {
   id: string;
   label: string;
 };
@@ -79,33 +71,8 @@ const renderTextField = (
   />
 );
 
-const userContext: UserContext = {
-  id: "1",
-  name: "Nishant Jadhav (Admin)",
-  email: "nishant@algoocean.com",
-  role: "admin" as const,
-  storageUsage: "2.5GB",
-  storageLimit: "10GB",
-  enabled: true,
-  isActive: true,
-  isSuspended: false,
-  canMakeAdmin: false,
-  canDelete: true,
-  canSuspend: true,
-  suspendReason: null,
-  permissions: ["read", "write", "delete", "manage_users"],
-  joinedDate: "2025-05-12",
-  lastActive: "2025-09-30",
-};
-
-export default function DomainList({
-  resultCount,
-  result,
-  page = 1,
-  limit = 10,
-  searchParams,
-  adminResult,
-}: Props) {
+export default function DomainList({ result, page = 1, limit = 10 }: Props) {
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [selectedContent, setSelectedContent] = useState("");
   const [modalTitle, setModalTitle] = useState("");
@@ -113,10 +80,9 @@ export default function DomainList({
   const [currentDomain, setCurrentDomain] = useState<DomainContext | null>(
     null
   );
-  const router = useRouter();
   const [tabValue, setTabValue] = useState("");
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
-  const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [, setActiveModal] = useState<string | null>(null);
   const { snackbar, showSnackbar, hideSnackbar } = useSnackbar();
 
   // Modal Flow Hooks for User Management
@@ -215,8 +181,16 @@ export default function DomainList({
     // User Management Modals
     if (currentMember) {
       // Delete Flow Modal
-      if (deleteFlow.currentStep && deleteFlowConfig[deleteFlow.currentStep]) {
-        const CurrentModal = deleteFlowConfig[deleteFlow.currentStep].component;
+      if (
+        deleteFlow.currentStep &&
+        deleteFlowConfig[
+          deleteFlow.currentStep as keyof typeof deleteFlowConfig
+        ]
+      ) {
+        const CurrentModal =
+          deleteFlowConfig[
+            deleteFlow.currentStep as keyof typeof deleteFlowConfig
+          ].component;
         return (
           <CurrentModal
             isOpen={deleteFlow.isOpen}
@@ -232,9 +206,16 @@ export default function DomainList({
       }
 
       // Admin Flow Modal
-      if (adminFlow.currentStep && adminRoleFlowConfig[adminFlow.currentStep]) {
+      if (
+        adminFlow.currentStep &&
+        adminRoleFlowConfig[
+          adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+        ]
+      ) {
         const CurrentModal =
-          adminRoleFlowConfig[adminFlow.currentStep].component;
+          adminRoleFlowConfig[
+            adminFlow.currentStep as keyof typeof adminRoleFlowConfig
+          ].component;
         return (
           <CurrentModal
             isOpen={adminFlow.isOpen}
@@ -250,10 +231,14 @@ export default function DomainList({
       // Suspend Flow Modal
       if (
         suspendFlow.currentStep &&
-        suspendFlowConfig[suspendFlow.currentStep]
+        suspendFlowConfig[
+          suspendFlow.currentStep as keyof typeof suspendFlowConfig
+        ]
       ) {
         const CurrentModal =
-          suspendFlowConfig[suspendFlow.currentStep].component;
+          suspendFlowConfig[
+            suspendFlow.currentStep as keyof typeof suspendFlowConfig
+          ].component;
         return (
           <CurrentModal
             isOpen={suspendFlow.isOpen}
@@ -273,10 +258,14 @@ export default function DomainList({
       // Storage Flow Modal
       if (
         storageFlow.currentStep &&
-        manageStorageFlowConfig[storageFlow.currentStep]
+        manageStorageFlowConfig[
+          storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+        ]
       ) {
         const CurrentModal =
-          manageStorageFlowConfig[storageFlow.currentStep].component;
+          manageStorageFlowConfig[
+            storageFlow.currentStep as keyof typeof manageStorageFlowConfig
+          ].component;
         return (
           <CurrentModal
             isOpen={storageFlow.isOpen}
@@ -294,10 +283,14 @@ export default function DomainList({
     if (currentDomain) {
       if (
         verifyDomainFlow.currentStep &&
-        verifyDomainFlowConfig[verifyDomainFlow.currentStep]
+        verifyDomainFlowConfig[
+          verifyDomainFlow.currentStep as keyof typeof verifyDomainFlowConfig
+        ]
       ) {
         const CurrentModal =
-          verifyDomainFlowConfig[verifyDomainFlow.currentStep].component;
+          verifyDomainFlowConfig[
+            verifyDomainFlow.currentStep as keyof typeof verifyDomainFlowConfig
+          ].component;
         return (
           <CurrentModal
             isOpen={verifyDomainFlow.isOpen}
@@ -329,8 +322,6 @@ export default function DomainList({
   };
 
   const renderFilters = () => {
-    const searchParams = useSearchParams();
-
     return (
       <Paper
         className="p-5 grid grid-cols-12 sm:grid-cols-12 md:grid-cols-12 lg:grid-cols-12 gap-4 items-center"
@@ -349,10 +340,6 @@ export default function DomainList({
       </Paper>
     );
   };
-
-  function formatTime(dateString: string) {
-    return moment(dateString).format("DD/MM/YYYY hh:mm A");
-  }
 
   const handleClose = () => {
     setOpen(false);

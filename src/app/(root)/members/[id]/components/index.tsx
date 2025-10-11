@@ -1,7 +1,6 @@
 "use client";
 
 import { FolderPermission, UserInfo, ActionItem, UserContext } from "@/types";
-import { ChevronDownIcon } from "./chevron-down-icon";
 import { PersonalInfoSection } from "./personal-info-section";
 import { FolderPermissionsSection } from "./folder-permissions-section";
 import { ActionsPanel } from "./actions-panel";
@@ -112,8 +111,7 @@ const UserProfileManagement: React.FC = () => {
   const [selectedUser] = useState<UserContext>(testUsers.editor); // Editor test (default)
 
   // 📝 User switcher for easy testing (optional - remove in production)
-  const [currentUserType, setCurrentUserType] =
-    useState<keyof typeof testUsers>("editor");
+  const [currentUserType] = useState<keyof typeof testUsers>("editor");
 
   const userInfo: UserInfo = {
     name: selectedUser.name,

@@ -1,26 +1,23 @@
 // components/CheckoutSection.tsx
-'use client';
-import React, { useState } from 'react';
-import { CheckoutComponentProps } from '@/types';
-import { Dropdown } from '../dropdown';
-import { PlanSelector } from '../plan-selector';
-import { BackButton } from '../back-button';
-import { Button } from '../button';
-import TitleAndSubtitle from '../title-and-subtitle';
-import { CheckIcon } from '../check-icon';
+"use client";
+import React, { useState } from "react";
+import { CheckoutComponentProps } from "@/types";
+import { Dropdown } from "../dropdown";
+import { PlanSelector } from "../plan-selector";
+import { Button } from "../button";
+import TitleAndSubtitle from "../title-and-subtitle";
+import { CheckIcon } from "../check-icon";
 
 export const CheckoutSection: React.FC<CheckoutComponentProps> = ({
-  
   selectedPlan,
   onTeamSizeChange,
   onProceedToPay,
-  onBackClick
 }) => {
   const [teamSize, setTeamSize] = useState(10);
   const [currentPlan, setCurrentPlan] = useState({
-    id: 'pro',
-    name: 'Pro plan',
-    price: 25
+    id: "pro",
+    name: "Pro plan",
+    price: 25,
   });
 
   const handleTeamSizeChange = (size: number) => {
@@ -28,7 +25,11 @@ export const CheckoutSection: React.FC<CheckoutComponentProps> = ({
     onTeamSizeChange?.(size);
   };
 
-  const handlePlanChange = (plan: { id: string; name: string; price: number }) => {
+  const handlePlanChange = (plan: {
+    id: string;
+    name: string;
+    price: number;
+  }) => {
     setCurrentPlan(plan);
   };
 
@@ -45,16 +46,19 @@ export const CheckoutSection: React.FC<CheckoutComponentProps> = ({
   return (
     <div className="min-h-screen ">
       {/* Navigation */}
-     
 
       <div className="">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Progress Steps */}
-         
 
           {/* Header */}
-          <TitleAndSubtitle title={'Complete Your Purchase'} subtitle={'Secure your licenses and unlock seamless contact management for your organization.'} />
-            
+          <TitleAndSubtitle
+            title={"Complete Your Purchase"}
+            subtitle={
+              "Secure your licenses and unlock seamless contact management for your organization."
+            }
+          />
+
           {/* Main Content */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Left Column - Form */}
@@ -76,7 +80,7 @@ export const CheckoutSection: React.FC<CheckoutComponentProps> = ({
                 <h3 className="text-sm font-medium text-gray-500 uppercase tracking-wide mb-4">
                   Your Order Summary
                 </h3>
-                
+
                 <div className="bg-gray-50 rounded-lg p-4 mb-4">
                   <div className="font-medium text-gray-900">
                     Business Collaborative Plan
@@ -134,7 +138,7 @@ export const CheckoutSection: React.FC<CheckoutComponentProps> = ({
                 <ul className="space-y-4">
                   {selectedPlan.features.map((feature, index) => (
                     <li key={index} className="flex items-start">
-                      <CheckIcon 
+                      <CheckIcon
                         size={16}
                         className="mt-0.5 mr-3 text-secondary"
                       />
@@ -149,7 +153,6 @@ export const CheckoutSection: React.FC<CheckoutComponentProps> = ({
           </div>
 
           {/* Footer */}
-         
         </div>
       </div>
     </div>

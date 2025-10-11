@@ -13,7 +13,6 @@ export const InfoRow: React.FC<InfoRowProps> = ({
   label,
   value,
   hasEdit = false,
-  onEdit,
 }) => {
   const [showEditEmailModal, setShowEditEmailModal] = useState<boolean>(false);
   return (

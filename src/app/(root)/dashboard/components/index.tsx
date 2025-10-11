@@ -19,11 +19,6 @@ const UserIcon = () => (
   <IconContainer src="/images/icons/active-member.svg" alt="User icon" />
 );
 
-let resultData;
-if (result.length > 4) {
-  resultData = result.splice(0, 4);
-}
-
 const UserPlusIcon = () => (
   <IconContainer src="/images/icons/invited-member.svg" alt="User icon" />
 );
@@ -35,6 +30,14 @@ const UserXIcon = () => (
 const ShieldIcon = () => (
   <IconContainer src="/images/icons/admin.svg" alt="User icon" />
 );
+
+const handleBuyLicenses = () => {
+  console.log("handle buy license");
+};
+
+const handleManageStorage = () => {
+  console.log("handle buy license");
+};
 
 export default function SharedPage({
   page,
@@ -66,54 +69,6 @@ export default function SharedPage({
     total: 1000,
     unit: "GB",
   });
-
-  const [members, setMembers] = useState([
-    {
-      id: "03",
-      name: "Jay Jadhav",
-      email: "jay.jadhav@algocean.com",
-      role: "Member",
-      storageUsed: 9,
-      storageLimit: 10,
-      isActive: true,
-    },
-    {
-      id: "04",
-      name: "Ajinkya Akant",
-      email: "ajinkya.akant@algocean.com",
-      role: "Member",
-      storageUsed: 7,
-      storageLimit: 10,
-      isActive: true,
-    },
-    {
-      id: "06",
-      name: "Nishant Jadhav",
-      email: "nishant.jadhav@algocean.com",
-      role: "Member",
-      storageUsed: 6.5,
-      storageLimit: 10,
-      isActive: true,
-    },
-  ]);
-
-  const handleMemberUpdate = (id: string, updates: Partial<Member>) => {
-    setMembers((prev) =>
-      prev.map((member) =>
-        member.id === id ? { ...member, ...updates } : member
-      )
-    );
-  };
-
-  const handleBuyLicenses = () => {
-    console.log("Buy licenses clicked");
-    // Implement license purchase logic
-  };
-
-  const handleManageStorage = () => {
-    console.log("Manage storage clicked");
-    // Implement storage management logic
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">

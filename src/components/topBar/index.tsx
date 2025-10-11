@@ -1,6 +1,4 @@
-import Link from "next/link";
 import React from "react";
-import { UserContext } from "@/types";
 
 function TopBar({ title, path }: { title: string; path: string }) {
   return (

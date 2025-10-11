@@ -14,15 +14,10 @@ import {
   Typography,
   Tabs,
   Tab,
-  Select,
-  MenuItem,
 } from "@mui/material";
-import moment from "moment";
 import ContextMenu from "../context-menu";
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import dayjs, { Dayjs } from "dayjs";
-import Image from "next/image";
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useModalFlow } from "@/hooks/useModalFlow";
 import {
   deleteFlowConfig,
@@ -35,6 +30,7 @@ import {
 import { Snackbar } from "@/components/snackbar";
 import { useSnackbar } from "@/hooks/useSnackbar";
 import { UserContext } from "@/types";
+import Image from "next/image";
 
 const DataTable = dynamic(() => import("@/components/data-table"));
 const Enabled = dynamic(
@@ -50,7 +46,7 @@ interface Props {
   adminResult?: any;
 }
 
-type HeadCell<T = unknown> = {
+type HeadCell = {
   id: string;
   label: string;
 };
@@ -79,23 +75,14 @@ const renderTextField = (
   />
 );
 
-export default function MemberList({
-  resultCount,
-  result,
-  page = 1,
-  limit = 10,
-  searchParams,
-  adminResult,
-}: Props) {
+export default function MemberList({ result, page = 1, limit = 10 }: Props) {
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [selectedContent, setSelectedContent] = useState("");
   const [modalTitle, setModalTitle] = useState("");
   const [currentMember, setCurrentMember] = useState<UserContext | null>(null);
-  const router = useRouter();
   const [tabValue, setTabValue] = useState("");
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
-  const [activeModal, setActiveModal] = useState<string | null>(null);
-  const [userContext, setUserContext] = useState<string | null>(null);
   const { snackbar, showSnackbar, hideSnackbar } = useSnackbar();
 
   // Modal Flow Hooks
@@ -138,10 +125,10 @@ export default function MemberList({
 
   const managePermissionFlow = useModalFlow({
     config: managePermissionFlowConfig,
-    context: userContext!,
+    context: currentMember!,
     onComplete: (data) => {
-      console.log("permission updated successfully:", data);
-      setActiveModal(null);
+      console.log("Permission updated successfully:", data);
+      showSnackbar("Permissions updated successfully", "success");
     },
   });
 
@@ -285,11 +272,12 @@ export default function MemberList({
           onClose={managePermissionFlow.closeFlow}
           onNext={managePermissionFlow.handleNext}
           onConfirm={managePermissionFlow.handleNext}
-          context={userContext}
+          context={currentMember}
+          memberName={currentMember.name}
+          memberId={currentMember.id}
         />
       );
     }
-
     return null;
   };
 
@@ -306,27 +294,6 @@ export default function MemberList({
   };
 
   const renderFilters = () => {
-    const searchParams = useSearchParams();
-    const initialDateField = searchParams.get("dateField") || "";
-    const [dateField, setDateField] = useState(initialDateField);
-
-    const [dateFrom, setDateFrom] = useState<Dayjs | null>(
-      searchParams.get("dateFrom") ? dayjs(searchParams.get("dateFrom")) : null
-    );
-    const [dateTo, setDateTo] = useState<Dayjs | null>(
-      searchParams.get("dateTo") ? dayjs(searchParams.get("dateTo")) : null
-    );
-
-    const updateParams = (key: string, value: string | null) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
-      }
-      router.push(`?${params.toString()}`);
-    };
-
     return (
       <Paper
         className="p-5 grid grid-cols-12 sm:grid-cols-12 md:grid-cols-12 lg:grid-cols-12 gap-4 items-center"
@@ -346,52 +313,10 @@ export default function MemberList({
     );
   };
 
-  function formatTime(dateString: string) {
-    return moment(dateString).format("DD/MM/YYYY hh:mm A");
-  }
-
-  const handleOpen = (content: string, title: string) => {
-    setSelectedContent(content || "");
-    setModalTitle(title);
-    setOpen(true);
-  };
-
   const handleClose = () => {
     setOpen(false);
     setSelectedContent("");
     setModalTitle("");
-  };
-
-  const renderClickableCell = (content: string, title: string) => {
-    const preview =
-      content && content.length > 50
-        ? content.substring(0, 50) + "..."
-        : content;
-
-    return (
-      <TableCell
-        className="text-start cursor-pointer hover:underline"
-        onClick={() => handleOpen(content, title)}
-      >
-        {preview}
-      </TableCell>
-    );
-  };
-
-  const managePermission = () => {
-    return (
-      <div className="flex items-center cursor-pointer px-2 py-1 bg-gray-200 w-fit rounded-lg ">
-        <div className="mr-2">
-          <Image
-            src={"/images/icons/manage-permission.svg"}
-            alt="manage-permission"
-            width={18}
-            height={18}
-          />
-        </div>
-        <div>Manage Permission</div>
-      </div>
-    );
   };
 
   function getInitials(fullName: string): string {
@@ -409,26 +334,30 @@ export default function MemberList({
     return first + last;
   }
 
+  const managePermission = () => {
+    return (
+      <div className="flex cursor-pointer items-center px-2 py-1 bg-gray-200 w-fit rounded-lg ">
+        <div className="mr-2">
+          <Image
+            src={"/images/icons/manage-permission.svg"}
+            alt="manage-permission"
+            width={18}
+            height={18}
+          />
+        </div>
+        <div>Manage Permission</div>
+      </div>
+    );
+  };
+
   const renderDataTable = () => {
     const totalCount = 100;
-    const draftTotal = { count: 50 };
-    const publishTotal = { count: 50 };
 
     return (
       <Paper>
         {/* Tabs Section */}
         <Tabs value={tabValue} onChange={handleTabChange} className="border-b">
           <Tab value="" label={`ALL (${totalCount})`} />
-          <Tab
-            value="DRAFTED"
-            label={`DRAFTED (${draftTotal?.count ? draftTotal?.count : 0})`}
-          />
-          <Tab
-            value="PUBLISHED"
-            label={`PUBLISHED (${
-              publishTotal?.count ? publishTotal?.count : 0
-            })`}
-          />
         </Tabs>
 
         <DataTable
@@ -442,15 +371,15 @@ export default function MemberList({
         >
           <TableBody>
             {result.map((row: any) => {
-              const createdBy = adminResult?.find(
-                (prev: any) => prev?.id === row?.createdBy
-              );
-              const publishedBy = adminResult?.find(
-                (prev: any) => prev?.id === row?.publishedById
-              );
-
-              // Convert row to UserContext format
-
+              const memberData: UserContext = {
+                id: row.id.toString(),
+                email: row.email,
+                name: row.name,
+                role: row.role,
+                storageUsage: row.storageUsage,
+                enabled: row.enabled,
+                storageLimit: row.storageLimit,
+              };
               return (
                 <TableRow key={row.id} hover>
                   <TableCell className="text-center flex flex-col items-center justify-center">
@@ -484,14 +413,13 @@ export default function MemberList({
                   <TableCell className="flex justify-start">
                     <div>{row.storageUsage}</div>
                   </TableCell>
-
-                  <TableCell className="flex justify-start">
+                  <TableCell>
                     <div
                       onClick={() =>
                         handleStartFlow(
                           "manage-permission",
                           "manage-permission",
-                          row
+                          memberData
                         )
                       }
                     >

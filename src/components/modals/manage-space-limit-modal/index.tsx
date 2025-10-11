@@ -7,7 +7,6 @@ export const ManageSpaceLimitModal: React.FC<ManageSpaceLimitModalProps> = ({
   isOpen,
   onClose,
   onNext,
-  defaultLimit = "1024",
   context,
 }) => {
   const [newLimit, setNewLimit] = useState<string>("");

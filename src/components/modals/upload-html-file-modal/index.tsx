@@ -1,12 +1,11 @@
 "use client";
-import { useState } from "react";
 import { BaseModal } from "../base-modal";
 // Upload HTML File Modal
 interface UploadHTMLFileModalProps {
   isOpen: boolean;
   onClose: () => void;
-  domain: string;
-  onNext: () => void;
+  domain?: string;
+  onNext?: () => void;
 }
 
 export const UploadHTMLFileModal: React.FC<UploadHTMLFileModalProps> = ({
@@ -15,7 +14,6 @@ export const UploadHTMLFileModal: React.FC<UploadHTMLFileModalProps> = ({
   domain,
   onNext,
 }) => {
-  const [verificationError, setVerificationError] = useState<boolean>(false);
 
   const handleDownload = (): void => {
     console.log("Downloading HTML verification file");
@@ -24,6 +22,7 @@ export const UploadHTMLFileModal: React.FC<UploadHTMLFileModalProps> = ({
   const handleVerify = (): void => {
     // Simulate verification
     // setVerificationError(true);
+    if (!onNext) return;
     onNext();
   };
 
@@ -68,12 +67,6 @@ export const UploadHTMLFileModal: React.FC<UploadHTMLFileModalProps> = ({
           </button>
         </div>
 
-        {verificationError && (
-          <p className="text-sm text-red-500">
-            Failed to verify domain, please check if you have followed all
-            steps.
-          </p>
-        )}
       </div>
     </BaseModal>
   );

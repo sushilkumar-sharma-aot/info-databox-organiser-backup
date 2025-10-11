@@ -42,7 +42,7 @@ export const InviteNewMemberModal: React.FC<InviteNewMemberModalProps> = ({
     }
     console.log("Inviting member:", formData);
     console.log(onNext);
-    onNext({});
+    onNext?.({});
   };
 
   const handleCancel = (): void => {

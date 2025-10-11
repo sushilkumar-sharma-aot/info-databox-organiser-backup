@@ -1,19 +1,14 @@
 "use client";
-import { useState } from "react";
 import { BaseModal } from "../base-modal";
 import { DeleteMemberModalProps } from "@/types";
 
 export const DeleteMemberModal: React.FC<DeleteMemberModalProps> = ({
   isOpen,
   onClose,
-  userEmail = "nishant.jadhav@algooocean.com",
-  userName = "Nishant Jadhav",
-  role = "Admin",
-  storage = "10 GB",
-  context: any,
+  context,
 }) => {
   const handleDelete = (): void => {
-    console.log("Deleting member:", userName);
+    console.log("Deleting member:", context.userName);
     onClose();
   };
 
@@ -29,15 +24,21 @@ export const DeleteMemberModal: React.FC<DeleteMemberModalProps> = ({
             NJ
           </div>
           <div>
-            <p className="font-medium text-gray-900">{userName}</p>
-            <p className="text-sm text-gray-600">{userEmail}</p>
+            <p className="font-medium text-gray-900">
+              {context.userName ?? "Nishant Jadhav"}
+            </p>
+            <p className="text-sm text-gray-600">
+              {context.userEmail ?? "nishant.jadhav@algoocean.com"}
+            </p>
           </div>
         </div>
         <div className="text-right">
-          <p className="text-sm text-gray-600">{role}</p>
+          <p className="text-sm text-gray-600">{context.role ?? "editor"}</p>
           <div className="flex items-center space-x-2">
             <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">{storage}</span>
+            <span className="text-sm text-gray-600">
+              {context.storage ?? "25GB"}
+            </span>
           </div>
         </div>
       </div>

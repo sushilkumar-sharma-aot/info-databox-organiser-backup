@@ -1,14 +1,14 @@
-import React from 'react';
-import { FileItem, FileType } from '@/types';
-import { useFileActions } from '../../hooks/useFileActions';
-import SelectionCheckbox from '../selection-checkbox';
-import StarButton from '../star-button';
-import SharedIndicator from '../shared-indicator';
-import FileIcon from '../file-icon';
-import ContextMenu from '../context-menu';
-import RenameInput from '../rename-input';
-import FileInfo from '../file-info';
-import { getFileColor } from '@/utils/file-utils';
+import React from "react";
+import { FileItem, FileType } from "@/types";
+import { useFileActions } from "../../hooks/useFileActions";
+import SelectionCheckbox from "../selection-checkbox";
+import StarButton from "../star-button";
+import SharedIndicator from "../shared-indicator";
+import FileIcon from "../file-icon";
+import ContextMenu from "../context-menu";
+import RenameInput from "../rename-input";
+import FileInfo from "../file-info";
+import { getFileColor } from "@/utils/file-utils";
 
 interface FileCardGridProps {
   file: FileItem;
@@ -31,7 +31,7 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
   onShare,
   onRename,
   onDelete,
-  onDownload
+  onDownload,
 }) => {
   const {
     isMenuOpen,
@@ -43,7 +43,7 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
     handleRenameCancel,
     handleMenuClose,
     handleMenuToggle, // FIX: Ab ye properly mil raha hai
-    menuActions
+    menuActions,
   } = useFileActions({
     file,
     onSelect,
@@ -52,31 +52,29 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
     onShare,
     onRename,
     onDelete,
-    onDownload
+    onDownload,
   });
 
   function lightenColor(hex: string, amount: number): string {
-    let col = hex.replace("#", "");
-    let num = parseInt(col, 16);
-  
-    let r = Math.min(255, ((num >> 16) & 0xff) + amount);
-    let g = Math.min(255, ((num >> 8) & 0xff) + amount);
-    let b = Math.min(255, (num & 0xff) + amount);
-  
-    return `#${(r << 16 | g << 8 | b).toString(16).padStart(6, "0")}`;
+    const col = hex.replace("#", "");
+    const num = parseInt(col, 16);
+
+    const r = Math.min(255, ((num >> 16) & 0xff) + amount);
+    const g = Math.min(255, ((num >> 8) & 0xff) + amount);
+    const b = Math.min(255, (num & 0xff) + amount);
+
+    return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
   }
 
-  
   let bgColor = getFileColor(file.type as FileType);
-  bgColor = lightenColor(bgColor, 150)
-  
+  bgColor = lightenColor(bgColor, 150);
 
   return (
     <div
       className={`relative group bg-white border-1 rounded-lg  transition-all duration-200 hover:shadow-md cursor-pointer ${
-        isSelected 
-          ? 'border-blue-500 bg-blue-50 shadow-md' 
-          : 'border-gray-200 hover:border-gray-300 '
+        isSelected
+          ? "border-blue-500 bg-blue-50 shadow-md"
+          : "border-gray-200 hover:border-gray-300 "
       }`}
       onClick={handleClick}
       onDoubleClick={handleDoubleClick}
@@ -85,10 +83,10 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
       <SelectionCheckbox isSelected={isSelected} viewMode="grid" />
 
       {/* Star Button */}
-      <StarButton 
-        isStarred={file.isStarred} 
-        onClick={handleStar} 
-        viewMode="grid" 
+      <StarButton
+        isStarred={file.isStarred}
+        onClick={handleStar}
+        viewMode="grid"
       />
 
       {/* Context Menu */}
@@ -110,7 +108,10 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
       {/* Card Content */}
       <div className="p-0 flex flex-col items-center text-center">
         {/* File Icon or Thumbnail */}
-        <div style={{ backgroundColor: bgColor }}  className="mb-3    h-30 rounded-tl-lg rounded-tr-lg w-full flex items-center justify-center ">
+        <div
+          style={{ backgroundColor: bgColor }}
+          className="mb-3    h-30 rounded-tl-lg rounded-tr-lg w-full flex items-center justify-center "
+        >
           <FileIcon file={file} size="md" />
         </div>
 
@@ -125,7 +126,10 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
               viewMode="grid"
             />
           ) : (
-            <h3 className="text-sm font-medium text-gray-900 truncate" title={file.name}>
+            <h3
+              className="text-sm font-medium text-gray-900 truncate"
+              title={file.name}
+            >
               {file.name}
             </h3>
           )}
@@ -139,4 +143,3 @@ const FileCardGrid: React.FC<FileCardGridProps> = ({
 };
 
 export default FileCardGrid;
-

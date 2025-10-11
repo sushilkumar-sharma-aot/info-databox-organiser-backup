@@ -22,7 +22,6 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
   onToggle,
   onStartFlow,
   memberData,
-  viewMode = "grid",
   className = "",
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);

@@ -2,13 +2,14 @@ import React from "react";
 import DashboardPage from "./components";
 
 interface PageProps {
-  searchParams: Record<string, string | string[]>;
+  searchParams: Promise<Record<string, string | string[]>>;
 }
-function page({ searchParams }: PageProps) {
-  const page = Number(searchParams.page || 1);
-  const limit = Number(searchParams.limit || 10);
+async function page({ searchParams }: PageProps) {
+  const resolvedSearchParams = await searchParams;
+  const page = Number(resolvedSearchParams.page || 1);
+  const limit = Number(resolvedSearchParams.limit || 10);
   return (
-    <DashboardPage page={page} searchParams={searchParams} limit={limit} />
+    <DashboardPage page={page} searchParams={resolvedSearchParams} limit={limit} />
   );
 }
 

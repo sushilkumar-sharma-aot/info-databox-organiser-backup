@@ -47,7 +47,7 @@ export interface VerifyDomainFlowContext extends DomainContext {
 export const deleteFlowConfig = {
   "transfer-data": {
     component: DeleteMemberTransferModal,
-    next: (context: DeleteFlowContext, data?: any): StepKey => {
+    next: (): StepKey => {
       return "delete-member";
     },
     back: (): StepKey => null
@@ -158,8 +158,8 @@ export const addHTMLFileFlowConfig = {
 export const verifyDomainFlowConfig = {
   "select-verification-method": {
     component: VerifyDomainSelectionModal,
-    next: (context: VerifyDomainFlowContext, data?: any): StepKey => {
-      const selectedMethod = data?.selectedMethod || context.selectedMethod;
+    next: (_context: VerifyDomainFlowContext, _data?: any): StepKey => {
+      const selectedMethod = _data?.selectedMethod || _context.selectedMethod;
       
       if (selectedMethod === "html") {
         return "upload-html-file";
@@ -204,13 +204,12 @@ export const managePermissionFlowConfig = {
 export const inviteNewMemberFlowConfig = {
   "invite-new-member": {
     component: InviteNewMemberModal,
-    next: (context: any, data?: any): StepKey => "manage-permission"
+    next: (): StepKey => "manage-permission"
   },
 
   "manage-permission": {
     component: ManageTeamFolderModal,
-    next: (context: any, data?: any): StepKey => {
-      console.log(data);
+    next: (): StepKey => {
       return null;
     }
   }

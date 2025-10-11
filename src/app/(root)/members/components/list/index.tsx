@@ -17,11 +17,10 @@ import {
   Select,
   MenuItem,
 } from "@mui/material";
-import moment from "moment";
 import ContextMenu from "../context-menu";
-import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import dayjs, { Dayjs } from "dayjs";
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useModalFlow } from "@/hooks/useModalFlow";
 import {
@@ -48,7 +47,7 @@ interface Props {
   result: any;
   page?: number;
   limit?: number;
-  searchParams?: Record<string, string | string[]>;
+  searchParams: Record<string, string | string[]>;
   adminResult?: any;
 }
 
@@ -86,9 +85,9 @@ export default function MemberList({
   result,
   page = 1,
   limit = 10,
-  searchParams,
   adminResult,
 }: Props) {
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
   const [selectedContent, setSelectedContent] = useState("");
   const [modalTitle, setModalTitle] = useState("");
@@ -99,7 +98,7 @@ export default function MemberList({
 
   const { snackbar, showSnackbar, hideSnackbar } = useSnackbar();
   const [isExporting, setIsExporting] = useState(false);
-  const [exportStatus, setExportStatus] = useState("");
+  const [, setExportStatus] = useState("");
 
   // Type definitions
   interface MemberData {
@@ -204,7 +203,7 @@ export default function MemberList({
   const newMemberFlow = useModalFlow({
     config: inviteNewMemberFlowConfig,
     context: {},
-    onComplete: (data) => {
+    onComplete: () => {
       console.log("Member Added successfully");
       showSnackbar("New member invited successfully", "success");
     },
@@ -497,8 +496,6 @@ export default function MemberList({
   };
 
   const renderFilters = () => {
-    const searchParams = useSearchParams();
-
     return (
       <Paper
         className="p-5 flex flex-wrap sm:grid sm:grid-cols-12 sm:grid-cols-12 md:grid-cols-12 lg:grid-cols-12 gap-4 items-center"

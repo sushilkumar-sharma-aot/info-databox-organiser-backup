@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface ModalProps {
   title: string;
@@ -72,10 +73,12 @@ export default function Modal({
         {/* Right side image */}
         {imageSrc && (
           <div className="flex-1 flex items-center justify-center">
-            <img
+            <Image
               src={imageSrc}
               alt={title}
               className="max-h-60 object-contain"
+              width={600}
+              height={600}
             />
           </div>
         )}

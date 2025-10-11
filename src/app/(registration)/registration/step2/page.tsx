@@ -1,12 +1,12 @@
 import Step2 from ".";
 import TopBar from "../components/top-sidebar";
-import Layout from "../layout";
 
 interface PageProps {
-  searchParams: Record<string, string | undefined>;
+  searchParams: Promise<Record<string, string | undefined>>;
 }
 async function page({ searchParams }: PageProps) {
-  const activePlan = searchParams["active-plan"];
+  const resolvedSearchParams = await searchParams;
+  const activePlan = resolvedSearchParams["active-plan"];
 
   return (
     <>

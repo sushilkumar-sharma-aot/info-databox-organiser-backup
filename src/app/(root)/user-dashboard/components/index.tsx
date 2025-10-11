@@ -214,7 +214,7 @@ const mockData: FileData = {
 const DashboardPage: React.FC = () => {
   const [data, setData] = useState<FileData>(mockData);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+  const [, setSelectedFiles] = useState<string[]>([]);
 
   // Handle search from navbar
   const handleSearch = (query: string) => {

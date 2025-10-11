@@ -7,8 +7,8 @@ export const EmptySpaceModal: React.FC<EmptySpaceModalProps> = ({
   isOpen,
   onClose,
   onNext,
-  userEmail = "nishant.jadhav@algooocean.com",
-  userName = "Nishant Jadhav",
+  context,
+  memberName = "Nishant Jadhav",
 }) => {
   const [otp, setOtp] = useState<string>("");
 
@@ -18,7 +18,7 @@ export const EmptySpaceModal: React.FC<EmptySpaceModalProps> = ({
 
   const handleConfirm = (): void => {
     console.log("OTP confirmed:", otp);
-    onNext({ otp: otp });
+    onNext?.({ otp: otp });
   };
 
   return (
@@ -33,8 +33,8 @@ export const EmptySpaceModal: React.FC<EmptySpaceModalProps> = ({
           NJ
         </div>
         <div>
-          <p className="font-medium text-gray-900">{userName}</p>
-          <p className="text-sm text-indigo-600">{userEmail}</p>
+          <p className="font-medium text-gray-900">{memberName}</p>
+          <p className="text-sm text-indigo-600">{context?.email || "user@example.com"}</p>
         </div>
       </div>
 

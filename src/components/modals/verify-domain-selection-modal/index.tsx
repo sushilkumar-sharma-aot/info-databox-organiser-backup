@@ -7,17 +7,17 @@ import { useState } from "react";
 interface VerifyDomainSelectionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNext: (data?: any) => void;
+  onNext?: (data?: any) => void;
   onBack?: () => void;
   onConfirm?: (data?: any) => void;
   context: VerifyDomainFlowContext;
-  domain: string;
-  domainId: string;
+  domain?: string;
+  domainId?: string;
 }
 
 export const VerifyDomainSelectionModal: React.FC<
   VerifyDomainSelectionModalProps
-> = ({ isOpen, onClose, onNext, onBack, context, domain }) => {
+> = ({ isOpen, onClose, onNext, domain }) => {
   const [selectedMethod, setSelectedMethod] = useState<"html" | "meta" | null>(
     null
   );
@@ -29,6 +29,7 @@ export const VerifyDomainSelectionModal: React.FC<
     }
 
     // Frontend se selected method pass karte hain
+    if (!onNext) return;
     onNext({ selectedMethod });
   };
 

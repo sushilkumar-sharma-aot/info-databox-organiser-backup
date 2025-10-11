@@ -1,7 +1,6 @@
 // app/dashboard/page.tsx
 "use client";
 
-import React, { useState } from "react";
 import result from "./payment-data.json";
 import SubscriptionPlan from "./subscription-plan";
 
@@ -9,8 +8,6 @@ const Loader = dynamic(() => import("@/components/loader"));
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { InviteNewMemberModal } from "@/components/modals/invite-new-member-modal";
-import Link from "next/link";
 import TopBar from "@/components/topBar";
 const MemberList = dynamic(() => import("./list"), {
   loading: () => <Loader />,
@@ -26,7 +23,6 @@ export default function BillingPage({
   searchParams: Record<string, string | string[]>;
 }) {
   // Mock data - replace with real data from your API
-  const [showInviteModal, setShowInviteModal] = useState<boolean>(false);
 
   const handleCancelPlan = () => {
     alert("Plan cancelled!");

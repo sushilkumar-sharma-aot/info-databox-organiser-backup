@@ -22,22 +22,8 @@ export const CircularProgress: React.FC<CircularProgressProps> = ({
   suspended = 10,
 }) => {
   const radius = (size - strokeWidth) / 2;
-  const circumference = radius * 2 * Math.PI;
   const percentage = (used / total) * 100;
-  const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
-  // Calculate proportions
-  const totalCount = active + invited + suspended;
-  const activePercent = (active / totalCount) * 100;
-  const invitedPercent = (invited / totalCount) * 100;
-  const suspendedPercent = (suspended / totalCount) * 100;
-
-  // Calculate angles (360 degrees total)
-  const activeAngle = (activePercent / 100) * 360;
-  const invitedAngle = (invitedPercent / 100) * 360;
-  const suspendedAngle = (suspendedPercent / 100) * 360;
-
-  // For multiple arcs approach
   const getArcPath = (startAngle: number, endAngle: number) => {
     const start = startAngle - 90; // -90 to start from top
     const end = endAngle - 90;

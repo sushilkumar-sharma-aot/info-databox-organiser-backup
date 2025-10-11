@@ -19,14 +19,8 @@ function IndexPage() {
       gstNumber: "",
     },
     validationSchema: registrationValidationSchema, // <- tu yeh bana ke use karega
-    onSubmit: async (values) => {
+    onSubmit: async () => {
       try {
-        const updatedData = {
-          ...values,
-          // userId: user?.id,
-          // formId: user?.formId,
-        };
-
         // TODO: save data in backend
         alert("form data saved succesfully");
         // toast.success("Company Details Saved!");

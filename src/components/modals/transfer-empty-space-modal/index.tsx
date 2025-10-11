@@ -11,7 +11,7 @@ export const TransferEmptySpaceModal: React.FC<
   const handleNext = (): void => {
     if (!email) return;
     console.log("Transfer to:", email);
-    onNext({ transferEmail: email });
+    onNext?.({ transferEmail: email });
   };
 
   return (

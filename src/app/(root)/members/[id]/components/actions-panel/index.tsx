@@ -11,8 +11,6 @@ import {
   resetPasswordFlowConfig,
   managePermissionFlowConfig,
 } from "@/libs/modal-flow";
-import { ManageTeamFolderModal } from "@/components/modals/manage-team-folder-modal";
-import { ResetPasswordModal } from "@/components/modals/reset-password-modal";
 
 interface ActionsPanelProps {
   actions: ActionItem[];
@@ -23,7 +21,7 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
   actions,
   userContext,
 }) => {
-  const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [, setActiveModal] = useState<string | null>(null);
 
   // Modal Flow Hooks - only initialize if userContext exists
   const deleteFlow = useModalFlow({
@@ -31,7 +29,6 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     context: userContext as DeleteFlowContext,
     onComplete: (data) => {
       console.log("Delete flow completed:", data);
-      setActiveModal(null);
       // Handle API calls, refresh data, etc.
     },
   });
@@ -81,17 +78,17 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     },
   });
 
-  const closeModal = () => {
-    setActiveModal(null);
-    // Close any active flows
-    if (userContext) {
-      deleteFlow.closeFlow();
-      adminFlow.closeFlow();
-      suspendFlow.closeFlow();
-      storageFlow.closeFlow();
-      resetPasswordFlow.closeFlow();
-    }
-  };
+  // const closeModal = () => {
+  //   setActiveModal(null);
+  //   // Close any active flows
+  //   if (userContext) {
+  //     deleteFlow.closeFlow();
+  //     adminFlow.closeFlow();
+  //     suspendFlow.closeFlow();
+  //     storageFlow.closeFlow();
+  //     resetPasswordFlow.closeFlow();
+  //   }
+  // };
 
   const handleActionClick = (actionId: string) => {
     if (!userContext) {

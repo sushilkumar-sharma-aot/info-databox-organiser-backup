@@ -21,7 +21,7 @@ function TopBar({ onStartFlow }: TopBarProps) {
         <div className="text-lg">Members</div>
         <div className="flex">
           <button
-            onClick={() => onStartFlow("newMember", "invite-new-member", {})}
+            onClick={() => onStartFlow("newMember", "invite-new-member", {} as UserContext)}
             className="bg-primary cursor-pointer text-white  rounded px-4 py-2"
           >
             Invite new member

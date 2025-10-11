@@ -21,11 +21,8 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
   isOpen,
   onClose,
   onToggle,
-  memberName,
-  memberId,
   onStartFlow,
   memberData,
-  viewMode = "grid",
   className = "",
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);

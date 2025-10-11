@@ -23,8 +23,6 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
   isOpen,
   onClose,
   onToggle,
-  onStartFlow,
-  memberData,
   className = "",
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
